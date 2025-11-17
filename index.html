@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Question Answering with Transformers.js</title>
+  </head>
+  <body>
+    <h1>Question Answering</h1>
+    <textarea id="context" rows="10" cols="50" placeholder="Enter context text here..."></textarea><br />
+    <input type="text" id="question" placeholder="Enter your question here..." /><br />
+    <button id="answerButton">Get Answer</button>
+    <p>Answer: <span id="answer"></span></p>
+
+    <script type="module">
+      import { pipeline } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers";
+
+      const contextInput = document.getElementById("context");
+      const questionInput = document.getElementById("question");
+      const answerButton = document.getElementById("answerButton");
+      const answerSpan = document.getElementById("answer");
+
+      let qaPipeline;
+
+      async function initializePipeline() {
+        qaPipeline = await pipeline("question-answering");
+        console.log("Question Answering pipeline loaded.");
+      }
+
+      async function getAnswer() {
+        const context = contextInput.value;
+        const question = questionInput.value;
+
+        if (!context || !question) {
+          answerSpan.textContent = "Please provide both context and a question.";
+          return;
+        }
+
+        if (!qaPipeline) {
+          answerSpan.textContent = "Pipeline not initialized yet. Please wait.";
+          return;
+        }
+
+        const result = await qaPipeline(question, context);
+        answerSpan.textContent = result.answer;
+      }
+
+      answerButton.addEventListener("click", getAnswer);
+      initializePipeline();
+    </script>
+  </body>
+</html>

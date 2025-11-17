@@ -1,9 +1,11 @@
-# Vanilla JS Application
+# VanillaChat example using Web-LLM
 
-This folder contains the source code for a simple web application that detects objects in images using Transformers.js! Check out the demo [here](https://huggingface.co/spaces/Scrimba/vanilla-js-object-detector).
+## Running it locally
 
-If you'd like to build it yourself, you can follow the [written](https://huggingface.co/docs/transformers.js/tutorials/vanilla-js) or [interactive video](https://scrimba.com/scrim/cKm9bDAg) tutorials we have made!
+Open the terminal, and `cd` to the directory. 
+Then start a simple server `python -m http.server 8000`
+Open the browser and go to http://localhost:8000/
 
-Here's how it works: the user clicks “Upload image” and selects an image using an input dialog. After analysing the image with an object detection model, the predicted bounding boxes are overlaid on top of the image, like this:
+## About VanillaChat
 
-![Demo](https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/js-detection-interence-zebra.png)
+VanillaChat uses [Web-LLM](https://github.com/mlc-ai/web-llm) and runs completely on the browser without collecting any user data or sending any data to a server. 
